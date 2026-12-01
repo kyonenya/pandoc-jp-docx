@@ -83,12 +83,30 @@ Ambiguous width の対象文字として §、3′、5″ を含めます。
 
 独立行の数式は、postprocess で左揃えにし、行間を周りの行送りに揃えます。複数行の式は `aligned` の `&` で揃えます。iA Writer で表示できるよう、`$$` は `\begin{aligned}`、`\end{aligned}` と同じ行に書きます。
 
+引用ブロックの中で、式の下にキャプションを置きます。2行目以降の `↔` には透明な添字を付けて、右辺の書き出しを1行目の `↔df` に揃えます。
+
 > $$\begin{aligned}
-> p \to q &\leftrightarrow_{\mathrm{df}} \neg p \lor q \\
->         &\leftrightarrow_{\phantom{\mathrm{df}}} \neg(p \land \neg q)
+> x \subset y &\leftrightarrow_{\mathrm{df}} x \subseteq y \land \neg(x = y) \\
+>             &\leftrightarrow_{\phantom{\mathrm{df}}} \forall z(z \in x \to z \in y) \land \neg(x = y)
 > \end{aligned}$$
 >
-> 含意は否定と選言で定義できる
+> 真部分集合の定義
+
+`∥` を含む式です。
+
+> $$\begin{aligned}
+> x \parallel y &\leftrightarrow_{\mathrm{df}} \neg(x \le y) \land \neg(y \le x) \\
+>               &\leftrightarrow_{\phantom{\mathrm{df}}} \neg(x \le y \lor y \le x)
+> \end{aligned}$$
+>
+> 比較不可能性の定義
+
+キャプションの無い式です。複数文字の述語は `\mathrm` で立体にします。
+
+> $$\begin{aligned}
+> \mathrm{isEmpty}(x) &\leftrightarrow_{\mathrm{df}} \forall z \neg(z \in x) \\
+>                     &\leftrightarrow_{\phantom{\mathrm{df}}} \neg\exists z(z \in x)
+> \end{aligned}$$
 
 1行の数式は、本文と同じ行送りになります。
 
@@ -96,11 +114,13 @@ $$\neg\neg p \leftrightarrow p$$
 
 脚注の中の数式は、脚注の行送りに揃えます[^math-note]。
 
-[^math-note]: ド・モルガンの法則と含意の定義から、
+[^math-note]: 含意を書き換えると、
 
     $$\begin{aligned}
-    \neg(p \land q) &\leftrightarrow \neg p \lor \neg q &&\quad\text{（ド・モルガンの法則）} \\
-                    &\leftrightarrow p \to \neg q &&\quad\text{（含意の定義）}
+    p \to q &\leftrightarrow_{\mathrm{df}} \neg p \lor q \\
+            &\leftrightarrow_{\phantom{\mathrm{df}}} \neg p \lor \neg\neg q &&\quad\text{（二重否定）} \\
+            &\leftrightarrow_{\phantom{\mathrm{df}}} \neg(p \land \neg q) &&\quad\text{（ド・モルガンの法則）} \\
+            &\leftrightarrow_{\phantom{\mathrm{df}}} \neg q \to \neg p &&\quad\text{（対偶）}
     \end{aligned}$$
 
     となります。
