@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 /**
- * pandoc が生成した独立行の数式を左揃えにし、行間を周りの行送りに揃える
+ * pandoc が生成した数式ブロック ($$...$$) を左揃えにし、行間を周りの行送りに揃える
  */
 
 /** reference.docx の段落スタイルの行送り。単位は twips */
@@ -52,9 +52,14 @@ function main(dir: string): void {
     const path = `${dir}/${file}`;
     if (!existsSync(path)) continue;
     const xml = readFileSync(path, 'utf-8');
-    if (!xml.includes('<m:oMathPara>')) continue;
-    console.log(`postprocess: 独立行の数式 (${file})`);
-    writeFileSync(path, transformMathXML(xml, linePitch), 'utf-8');
+    const total = xml.split('<m:oMathPara>').length - 1;
+    if (total === 0) continue;
+    const transformed = transformMathXML(xml, linePitch);
+    const done = transformed.split('<m:jc m:val="left" />').length - 1;
+    console.log(
+      `${done < total ? '::warning::' : ''}postprocess: 数式ブロック ${done}/${total} 件 (${file})`,
+    );
+    writeFileSync(path, transformed, 'utf-8');
   }
 }
 
