@@ -66,8 +66,8 @@ jobs:
         with:
           node-version: 26
 
-      - name: Postprocess DOCX numbering
-        run: .pandoc-jp-docx/postprocess/numbering.sh "dist/${{ inputs.output_name }}.docx"
+      - name: Postprocess DOCX
+        run: .pandoc-jp-docx/postprocess/postprocess.sh "dist/${{ inputs.output_name }}.docx"
 
       - name: Convert DOCX to PDF
         if: ${{ inputs.pdf }}

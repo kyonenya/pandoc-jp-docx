@@ -52,5 +52,5 @@ pandoc \
   "$@"
 
 if [ "$postprocess" = "true" ]; then
-  "$script_dir/postprocess/numbering.sh" "$output_path"
+  "$script_dir/postprocess/postprocess.sh" "$output_path"
 fi
