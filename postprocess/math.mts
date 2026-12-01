@@ -12,13 +12,14 @@ const LINE_PITCH = {
 };
 
 const mathParagraphRegex =
-  /<w:p><w:pPr><w:pStyle [^>]*\/><\/w:pPr><m:oMathPara>.*?<\/w:p>/gs;
+  /<w:p><w:pPr><w:pStyle [^>]*\/><\/w:pPr>(?:(?!<\/w:p>).)*?<m:oMathPara>.*?<\/w:p>/gs;
 // ->
 // <w:p>
 //   <w:pPr>
 //     <w:pStyle w:val="ab" />
 //     <w:spacing w:line="398" w:lineRule="atLeast" /><!-- ★1 段落の行高を「最小値」モードで指定 -->
 //   </w:pPr>
+//   <w:r>…<w:footnoteRef />…</w:r><!-- 脚注が数式から始まる時だけ、脚注番号の run が入る -->
 //   <m:oMathPara>
 //     <m:oMathParaPr><m:jc m:val="center" /></m:oMathParaPr><!-- ★2 left にして左揃えにする -->
 //     <m:oMath>

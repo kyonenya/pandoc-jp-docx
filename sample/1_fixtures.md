@@ -125,6 +125,13 @@ $$\neg\neg p \leftrightarrow p$$
 
     となります。
 
+脚注が数式から始まると、pandoc は脚注番号を数式と同じ段落に置きます。この場合も同じく揃えます[^math-first]。
+
+[^math-first]: $$\begin{aligned}
+    p \lor q &\leftrightarrow \neg p \to q \\
+             &\leftrightarrow \neg q \to p
+    \end{aligned}$$
+
 ## リストと postprocess
 
 番号付きリストは3階層まで確認します。
