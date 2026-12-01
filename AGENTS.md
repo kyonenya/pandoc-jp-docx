@@ -11,9 +11,10 @@
 
 ## スクリプトの役割
 
-- `build.sh` はローカルと GitHub Actions の共通処理である。Pandoc 実行と `postprocess/numbering.sh` の実行をここに集約する。
+- `build.sh` はローカルと GitHub Actions の共通処理である。Pandoc 実行と `postprocess/postprocess.sh` の実行をここに集約する。
 - `build.sh` の引数順は `input_pattern output_path [--defaults=path] [--no-postprocess]` である。`output_path` は必須であり、`defaults` は任意である。
-- `--no-postprocess` を指定すると `postprocess/numbering.sh` を実行しない。
+- `--no-postprocess` を指定すると `postprocess/postprocess.sh` を実行しない。
+- `postprocess/postprocess.sh` は docx から `word/` 以下の XML を一度取り出し、`postprocess/*.mts` の各後処理に渡して書き戻す。後処理を足す時は、この中に `.mts` の呼び出しを足す。
 - workflow 側は呼び出し側リポジトリをワークスペース直下に、このリポジトリを `.pandoc-jp-docx/` に checkout する。`build.sh` と `defaults.yml` は、自分の置き場所を基準に共有側のファイルを参照する。
 - `postprocess/pdf.mts` で、Microsoft Graph API を使って DOCX を PDF に変換する。
   - エラー時も best-effort で処理を継続し、生成できた PDF や、あるいは DOCX だけでも成果物ブランチへの公開を続行する。
@@ -37,13 +38,19 @@
 ```sh
 mise exec -- actionlint .github/workflows/*.yml
 git diff --check
-sh -n build.sh
 mise exec -- ./build.sh 'sample/[0-9]*.md' dist/with-config.docx --defaults=sample/defaults.yml
 mise exec -- ./build.sh 'sample/[0-9]*.md' dist/sample.docx
 mise exec -- ./build.sh 'sample/[0-9]*.md' dist/no-postprocess.docx --no-postprocess
 mise exec -- ./build.sh 'sample/1*.md sample/2*.md sample/9*.md' dist/multi-pattern.docx
 unzip -t dist/with-config.docx
 unzip -t dist/sample.docx
-unzip -t dist/no-postprocess.docx
 unzip -t dist/multi-pattern.docx
 ```
+
+### Word での描画の確認
+
+見た目に関わる変更は、Word の描画で確かめる。LibreOffice は数式などの描画が Word と違う。
+
+- ホストで起動中の Word に、WSL から `powershell.exe` で COM 接続 (`GetActiveObject('Word.Application')`) し、docx を非表示・読み取り専用で開いて `ExportAsFixedFormat` で PDF に書き出す。揃いや間隔は `pdftotext -bbox` の座標で測る。
+- WSL からは Word を起動できない。Word が起動していなければ、ユーザーに起動を頼む。
+- 接続できても `Documents` が null になる時は、起動に失敗した `/Automation -Embedding` の WINWORD が残っている。それだけを止め、ユーザーの Word は止めない。

@@ -79,6 +79,32 @@ Ambiguous width の対象文字として §、3′、5″ を含めます。
 | ルビ | ｜振《ふ》り｜仮名《がな》を変換します |
 | 傍点 | **強調テキスト** を傍点にします |
 
+## 数式
+
+独立行の数式は、postprocess で左揃えにし、行間を周りの行送りに揃えます。複数行の式は `aligned` の `&` で揃えます。iA Writer で表示できるよう、`$$` は `\begin{aligned}`、`\end{aligned}` と同じ行に書きます。
+
+> $$\begin{aligned}
+> p \to q &\leftrightarrow_{\mathrm{df}} \neg p \lor q \\
+>         &\leftrightarrow_{\phantom{\mathrm{df}}} \neg(p \land \neg q)
+> \end{aligned}$$
+>
+> 含意は否定と選言で定義できる
+
+1行の数式は、本文と同じ行送りになります。
+
+$$\neg\neg p \leftrightarrow p$$
+
+脚注の中の数式は、脚注の行送りに揃えます[^math-note]。
+
+[^math-note]: ド・モルガンの法則と含意の定義から、
+
+    $$\begin{aligned}
+    \neg(p \land q) &\leftrightarrow \neg p \lor \neg q &&\quad\text{（ド・モルガンの法則）} \\
+                    &\leftrightarrow p \to \neg q &&\quad\text{（含意の定義）}
+    \end{aligned}$$
+
+    となります。
+
 ## リストと postprocess
 
 番号付きリストは3階層まで確認します。
