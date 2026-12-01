@@ -10,7 +10,7 @@ trap 'rm -rf "$tmp_dir"' EXIT
 tmp_word_dir="$tmp_dir/word"
 mkdir -p "$tmp_word_dir"
 
-for file in numbering.xml document.xml styles.xml footnotes.xml; do
+for file in numbering.xml document.xml footnotes.xml; do
   unzip -p "$input_path" "word/$file" > "$tmp_word_dir/$file" 2>/dev/null || rm -f "$tmp_word_dir/$file"
 done
 
