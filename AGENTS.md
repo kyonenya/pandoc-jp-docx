@@ -8,6 +8,7 @@
 - リポジトリ内検証 workflow は `.github/workflows/_sample.yml` である。
 - shared 側の Pandoc defaults はルートの `defaults.yml` である。`defaults/docx.yml` は使わない。
 - fixture 入力は `sample/` に置く。変換対象 Markdown は `sample/[0-9]*.md` である。
+- `sample/reference.docx` はルートの `reference.docx` のコピーである。ルートの `reference.docx` を更新したら、`sample/reference.docx` も同じものに置き換える。
 
 ## スクリプトの役割
 
