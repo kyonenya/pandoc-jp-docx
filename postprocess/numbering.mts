@@ -76,7 +76,6 @@ function transformAbstractNumXML(s: string): string {
   const decimal = formatAbstractNumBody(original['16']);
 
   const replacements = {
-    '990': bullet, // not used
     '991': bullet,
     '99411': decimal,
   };

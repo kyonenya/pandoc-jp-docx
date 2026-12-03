@@ -48,7 +48,7 @@ jobs:
 
       - name: Convert Markdown to DOCX
         id: pandoc
-        uses: docker://pandoc/core:latest
+        uses: docker://pandoc/core:3.14
         with:
           entrypoint: /bin/sh
           args: >-

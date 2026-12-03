@@ -68,13 +68,13 @@ pandoc は `--reference-doc=reference.docx` 経由で reference からスタイ�
 
 ### 登場する abstractNum 一覧
 
-postprocess に関係する abstractNum は計 5 つ。reference.docx 由来の本体定義 2 つ (= コピー元) と、pandoc 既定の 3 つ (= 書き換え対象) の関係:
+postprocess に関係する abstractNum は計 5 つ。reference.docx 由来の本体定義 2 つ (= コピー元) と、pandoc 既定の 3 つ (うち 991/99411 が書き換え対象) の関係:
 
 | abstractNumId | 出どころ | numFmt | styleLink | 役割 | postprocess での扱い |
 |---|---|---|---|---|---|
 | **16** | reference.docx から import | decimal | `"a"` 有り | 番号付きリストの本体定義 (lvl 0..8 の lvlText/indent)。"a" スタイル (= 段落番号(ユーザー定義)) の canonical な lvl 定義 | **コピー元** (decimal 用) |
 | **19** | reference.docx から import | bullet | `"a0"` 有り | 箇条書きの本体定義 (lvl 0..8 の lvlText/indent)。"a0" スタイル (= 箇条書き(ユーザー定義)) の canonical な lvl 定義 | **コピー元** (bullet 用) |
-| **990** | pandoc 既定 (固定 ID) | bullet | 無し | placeholder。`lvlText=" "` で見える bullet なし。`<w:num w:numId="1000">` 経由で参照されるが、document.xml の段落からは参照されない (pandoc の内部都合で出る) | 19 同等に上書き (どこからも参照されないので実害なし、対称性のため触っている) |
+| **990** | pandoc 既定 (固定 ID) | bullet | 無し | placeholder。`lvlText=" "` で見える bullet なし。pandoc 3.9 は、リスト項目の中の2つ目以降の段落 (続きの段落や引用) に `numId 1000` 経由で付け、記号を出さずに字下げだけを効かせる。pandoc 3.14 は `numId 1000` を使わず、`w:ind` で字下げする | **書き換えない**。19 で上書きすると、pandoc 3.9 でリスト項目の中の続きの段落に「•」が出る |
 | **991** | pandoc 既定 (固定 ID) | bullet | 無し | 実用 bullet (Symbol/Wingdings の `•`/`o`/`▪` 循環)。document.xml の箇条書き段落が numId 1001+ 経由で指す | **コピー先** (bullet)、中身を 19 由来で上書き |
 | **99411** | pandoc 既定 (固定 ID) | decimal | 無し | 実用 decimal (`%1.`/`%2.`/...)。document.xml の番号付きリスト段落が指す | **コピー先** (decimal)、中身を 16 由来で上書き |
 
@@ -89,7 +89,7 @@ ID は reference の中身に依存せず固定 (= 16/19 は reference.docx に�
 | ordered のみ | 990, 99411 (991 無し) |
 | リスト無し | numbering.xml 自体生成されない |
 
-`postprocess/numbering.mts` はコピー元 (16/19) もコピー先 (990/991/99411) も「無ければ silently skip」する形にしてあるので、上記いずれのケースでも追加修正なしに動く。
+`postprocess/numbering.mts` はコピー元 (16/19) もコピー先 (991/99411) も「無ければ silently skip」する形にしてあるので、上記いずれのケースでも追加修正なしに動く。
 
 ## 効かなかったアプローチ (覚え書き)
 
@@ -121,7 +121,7 @@ Word が permissive ではあるが「壊れたファイル」と判定するロ
 
 ## 効いたアプローチ
 
-**pandoc 既定 abstractNum 990/991 の中身を、reference の abstractNum 19 (= 箇条書きの本体定義) の lvl 0..8 で置き換え。99411 は abstractNum 16 (= 番号付けの本体定義) で置き換え。**
+**pandoc 既定 abstractNum 991 の中身を、reference の abstractNum 19 (= 箇条書きの本体定義) の lvl 0..8 で置き換え。99411 は abstractNum 16 (= 番号付けの本体定義) で置き換え。**
 
 - numId → abstractNumId のマッピングは触らない (`<w:lvlOverride>` 等もそのまま保持)
 - 「pandoc 既定 abstract = 名前は pandoc のまま、中身は reference 由来」になり、styleLink チェーンを経由せず直接解決される
