@@ -56,3 +56,11 @@ unzip -t dist/multi-pattern.docx
 - ホストで起動中の Word に、WSL から `powershell.exe` で COM 接続 (`GetActiveObject('Word.Application')`) し、docx を非表示・読み取り専用で開いて `ExportAsFixedFormat` で PDF に書き出す。揃いや間隔は `pdftotext -bbox` の座標で測る。
 - WSL からは Word を起動できない。Word が起動していなければ、ユーザーに起動を頼む。
 - 接続できても `Documents` が null になる時は、起動に失敗した `/Automation -Embedding` の WINWORD が残っている。それだけを止め、ユーザーの Word は止めない。
+- pandoc が目次のフィールドに付ける `w:dirty="true"` があると、Word がフィールドの更新を尋ねるダイアログを出して変換が止まる。Word に渡すコピーからは外す。
+
+### Word for the web での描画の確認
+
+CI の PDF は Microsoft Graph で変換するので、Word for the web の描画になる。デスクトップ版の Word と描画が違う事があるので、PDF の見た目に関わる変更はこちらでも確かめる。
+
+- `.env` の `MS_CLIENT_ID` と `MS_REFRESH_TOKEN` を環境変数に読み込み、`postprocess/pdf.mts` を実行する。`MS_REFRESH_TOKEN_OUTPUT_PATH` には一時ファイルを渡す。
+- 実行のたびに、一時ファイルに書き出された新しいリフレッシュトークンで、`.env` の `MS_REFRESH_TOKEN=` の行だけを書き換える。`.env` の中身は表示しない。
