@@ -10,6 +10,7 @@
 - fixture 入力は `sample/` に置く。変換対象 Markdown は `sample/[0-9]*.md` である。
 - `sample/reference.docx` はルートの `reference.docx` のコピーである。ルートの `reference.docx` を更新したら、`sample/reference.docx` も同じものに置き換える。
 - `postprocess/*.mts` の定数は、ルートの `reference.docx` に合わせてある。`reference.docx` を更新したら、定数も見直す。
+- pandoc の版は、`mise.toml` と `.github/workflows/docx.yml` の `pandoc/core` のタグで固定している。版を変える時は、両方を揃える。版によって docx の出力が変わるので、後処理の前提も確かめる。
 
 ## スクリプトの役割
 
