@@ -40,7 +40,7 @@ const mathParagraphRegex =
 // </w:p>
 
 const quoteFirstMathRegex = new RegExp(
-  String.raw`(<w:p><w:pPr>(?:<w:pStyle w:val="(?!${BLOCK_TEXT.styleId}")[^"]*" />)?(?:<w:numPr>(?:(?!</w:pPr>).)*?</w:numPr>)?)(</w:pPr>(?:(?!<w:p>).)*?</w:p>\s*<w:p><w:pPr><w:pStyle w:val="${BLOCK_TEXT.styleId}" /><w:spacing w:before="0")`,
+  String.raw`(<w:p><w:pPr>(?:<w:pStyle w:val="(?!${BLOCK_TEXT.styleId}")[^"]*" />)?(?:<w:numPr>(?:(?!</w:pPr>).)*?</w:numPr>)?)((?:<w:ind [^>]*/>)?</w:pPr>(?:(?!<w:p>).)*?</w:p>\s*<w:p><w:pPr><w:pStyle w:val="${BLOCK_TEXT.styleId}" /><w:spacing w:before="0")`,
   'gs',
 );
 // ->
@@ -48,6 +48,7 @@ const quoteFirstMathRegex = new RegExp(
 //   <w:pPr>
 //     <w:pStyle w:val="a2" />
 //     <w:spacing w:after="100" w:afterLines="100" /><!-- ★4 ★1で消した数式段落の上余白を前段落の下余白に付け替える -->
+//     <w:ind w:left="720" w:firstLine="0" /><!-- pandoc 3.14 がリスト項目の後段落にだけ付ける字下げ -->
 //   </w:pPr>
 //   …
 // </w:p>
