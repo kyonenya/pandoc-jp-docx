@@ -108,6 +108,17 @@ Ambiguous width の対象文字として §、3′、5″ を含めます。
 >                     &\leftrightarrow_{\phantom{\mathrm{df}}} \neg\exists z(z \in x)
 > \end{aligned}$$
 
+リストの項目の後で、式から始まる引用ブロックを置きます。項目と式の間も1行空けます。
+
+- 項目の本文です。
+
+  > $$\begin{aligned}
+  > x \in a \cup b &\leftrightarrow_{\mathrm{df}} x \in a \lor x \in b \\
+  >                &\leftrightarrow_{\phantom{\mathrm{df}}} \neg(x \notin a \land x \notin b)
+  > \end{aligned}$$
+  >
+  > 和集合の定義
+
 1行の数式は、本文と同じ行送りになります。
 
 $$\neg\neg p \leftrightarrow p$$

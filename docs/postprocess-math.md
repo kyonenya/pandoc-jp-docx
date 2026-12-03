@@ -37,7 +37,7 @@ CI の PDF は Microsoft Graph で変換するので、Word for the web の描�
 
 - 引用ブロックが数式から始まる時に起きる。Block Text には段落の前に1行分の空きがある。引用ブロックの途中の数式は、`contextualSpacing` で前の空きが消えるので起きない
 - 数式の段落の前の空きを0にし、同じ1行分を直前の段落の後ろの空きに移す。デスクトップ版の Word でも Word for the web でも、座標は移す前のデスクトップ版と1pt 以内で一致した
-- 直前の段落の `w:pPr` に `w:pStyle` と `w:numPr` 以外がある時は移さない。改ページの段落 (`w:sectPr`) や、直前も数式の段落の時がこれに当たり、引用ブロックの上の空きが無くなる
+- 直前の段落の `w:pPr` に `w:pStyle` と `w:numPr` 以外がある時は移さない。セクション区切りの段落 (`w:sectPr`) や、直前も数式の段落の時がこれに当たり、引用ブロックの上の空きが無くなる
 - 効かなかった事。`contextualSpacing` を切る、行間を自動にする、`m:eqArrPr` を外す、`m:baseJc` を `top` にする、前の空きを行単位でなく twips で書く
 
 ## aligned の書き方で効く事

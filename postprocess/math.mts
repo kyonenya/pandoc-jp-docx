@@ -11,6 +11,13 @@ const LINE_PITCH = {
   'footnotes.xml': 340, // 脚注文字列 17.0pt
 };
 
+/** reference.docx の引用ブロックのスタイル */
+const BLOCK_TEXT = {
+  styleId: 'ab',
+  before: 100, // beforeLines が優先される
+  beforeLines: 100, // 1行分
+};
+
 const mathParagraphRegex =
   /<w:p><w:pPr><w:pStyle [^>]*\/><\/w:pPr>(?:(?!<\/w:p>).)*?<m:oMathPara>.*?<\/w:p>/gs;
 // ->
@@ -32,8 +39,10 @@ const mathParagraphRegex =
 //   </m:oMathPara>
 // </w:p>
 
-const quoteFirstMathRegex =
-  /(<w:p><w:pPr><w:pStyle w:val="(?!ab")[^"]*" \/>(?:<w:numPr>.*?<\/w:numPr>)?)(<\/w:pPr>(?:(?!<w:p>).)*?<\/w:p>\s*<w:p><w:pPr><w:pStyle w:val="ab" \/><w:spacing w:before="0")/gs;
+const quoteFirstMathRegex = new RegExp(
+  String.raw`(<w:p><w:pPr>(?:<w:pStyle w:val="(?!${BLOCK_TEXT.styleId}")[^"]*" />)?(?:<w:numPr>(?:(?!</w:pPr>).)*?</w:numPr>)?)(</w:pPr>(?:(?!<w:p>).)*?</w:p>\s*<w:p><w:pPr><w:pStyle w:val="${BLOCK_TEXT.styleId}" /><w:spacing w:before="0")`,
+  'gs',
+);
 // ->
 // <w:p>
 //   <w:pPr>
@@ -63,7 +72,7 @@ function transformMathXML(s: string, linePitch: number): string {
     )
     .replace(
       quoteFirstMathRegex,
-      '$1<w:spacing w:after="100" w:afterLines="100" />$2',
+      `$1<w:spacing w:after="${BLOCK_TEXT.before}" w:afterLines="${BLOCK_TEXT.beforeLines}" />$2`,
     );
 }
 
