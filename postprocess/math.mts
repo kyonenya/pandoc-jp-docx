@@ -11,9 +11,6 @@ const LINE_PITCH = {
   'footnotes.xml': 340, // 脚注文字列 17.0pt
 };
 
-/** reference.docx の Block Text のスタイル ID。段落の前に1行分の空きがある */
-const BLOCK_TEXT_STYLE_ID = 'ab';
-
 const mathParagraphRegex =
   /<w:p><w:pPr><w:pStyle [^>]*\/><\/w:pPr>(?:(?!<\/w:p>).)*?<m:oMathPara>.*?<\/w:p>/gs;
 // ->
@@ -35,24 +32,19 @@ const mathParagraphRegex =
 //   </m:oMathPara>
 // </w:p>
 
-// Word for the web は、数式の段落の前の空きの分だけ数式を下にずらして描き、最後の行が次の段落に重なる。
-// そこで★1で消した Block Text の前の空きを、引用ブロックの外にある直前の段落の後ろに移す
-const quoteFirstMathRegex = new RegExp(
-  `(<w:p><w:pPr><w:pStyle w:val="(?!${BLOCK_TEXT_STYLE_ID}")[^"]*" />(?:<w:numPr>.*?</w:numPr>)?)` +
-    `(</w:pPr>(?:(?!<w:p>).)*?</w:p>\\s*<w:p><w:pPr><w:pStyle w:val="${BLOCK_TEXT_STYLE_ID}" /><w:spacing w:before="0")`,
-  'gs',
-);
+const quoteFirstMathRegex =
+  /(<w:p><w:pPr><w:pStyle w:val="(?!ab")[^"]*" \/>(?:<w:numPr>.*?<\/w:numPr>)?)(<\/w:pPr>(?:(?!<w:p>).)*?<\/w:p>\s*<w:p><w:pPr><w:pStyle w:val="ab" \/><w:spacing w:before="0")/gs;
 // ->
 // <w:p>
 //   <w:pPr>
 //     <w:pStyle w:val="a2" />
-//     <w:spacing w:after="100" w:afterLines="100" /><!-- ★4 Block Text の前の空きと同じ1行分 -->
+//     <w:spacing w:after="100" w:afterLines="100" /><!-- ★4 ★1で消した数式段落の上余白を前段落の下余白に付け替える -->
 //   </w:pPr>
 //   …
 // </w:p>
 // <w:p>
 //   <w:pPr>
-//     <w:pStyle w:val="ab" />
+//     <w:pStyle w:val="ab" /><!-- reference.docx の Block Text -->
 //     <w:spacing w:before="0" … /><!-- ★1 -->
 
 function transformMathXML(s: string, linePitch: number): string {
