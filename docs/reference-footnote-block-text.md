@@ -4,5 +4,5 @@ pandoc は脚注の中の引用に `FootnoteBlockText` スタイルを付ける�
 
 - `beforeLines`・`afterLines` の単位は本文の行送り (19.9pt) なので、twips で `w:before="340" w:after="340"` と書く
 - `ac` から継ぐ `w:afterLines="50"` が `w:after` より優先されるので、`w:afterLines="0"` で打ち消す
-- Word は、前の段落の後の空きと次の段落の前の空きを足さず、大きいほうを取る
-- 引用が数式から始まると、`postprocess/math.mts` の ★1 で前の空きが消え、0.5行になる (★4 の付け替えは Block Text だけが対象)
+- Word は、前の段落の下余白と次の段落の上余白を足さず、大きいほうを取る
+- 引用が数式から始まると、`postprocess/math.mts` の ★1 で上余白が消え、0.5行になる (★4 の付け替えは Block Text だけが対象)
