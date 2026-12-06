@@ -70,6 +70,16 @@ Ambiguous width の対象文字として §、3′、5″ を含めます。
 > 引用の1行目です。
 > 引用の2行目です。
 
+脚注の中の引用は、脚注の文字の大きさと行送りのまま、本文の引用と同じく2字下げます[^quote-note]。
+
+[^quote-note]: 脚注の中の引用です。
+
+    > 引用の1行目です。
+    >
+    > 引用の2行目です。
+
+    引用の後の段落です。
+
 ## 表
 
 表の罫線は reference.docx の Table スタイルで設定します。
@@ -78,6 +88,8 @@ Ambiguous width の対象文字として §、3′、5″ を含めます。
 |---|---|
 | ルビ | ｜振《ふ》り｜仮名《がな》を変換します |
 | 傍点 | **強調テキスト** を傍点にします |
+
+表の前後は、postprocess で引用ブロックと同じく1行空けます。
 
 ## 数式
 
@@ -127,12 +139,12 @@ $$\neg\neg p \leftrightarrow p$$
 
 [^math-note]: 含意を書き換えると、
 
-    $$\begin{aligned}
-    p \to q &\leftrightarrow_{\mathrm{df}} \neg p \lor q \\
-            &\leftrightarrow_{\phantom{\mathrm{df}}} \neg p \lor \neg\neg q &&\quad\text{（二重否定）} \\
-            &\leftrightarrow_{\phantom{\mathrm{df}}} \neg(p \land \neg q) &&\quad\text{（ド・モルガンの法則）} \\
-            &\leftrightarrow_{\phantom{\mathrm{df}}} \neg q \to \neg p &&\quad\text{（対偶）}
-    \end{aligned}$$
+    > $$\begin{aligned}
+    > p \to q &\leftrightarrow_{\mathrm{df}} \neg p \lor q \\
+    >         &\leftrightarrow_{\phantom{\mathrm{df}}} \neg p \lor \neg\neg q &&\quad\text{（二重否定）} \\
+    >         &\leftrightarrow_{\phantom{\mathrm{df}}} \neg(p \land \neg q) &&\quad\text{（ド・モルガンの法則）} \\
+    >         &\leftrightarrow_{\phantom{\mathrm{df}}} \neg q \to \neg p &&\quad\text{（対偶）}
+    > \end{aligned}$$
 
     となります。
 

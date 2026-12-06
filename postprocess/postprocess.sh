@@ -18,5 +18,7 @@ if [ -e "$tmp_word_dir/numbering.xml" ]; then
   node "$script_dir/numbering.mts" "$tmp_word_dir/numbering.xml"
 fi
 node "$script_dir/math.mts" "$tmp_word_dir"
+# math.mts が数式の段落に書いた w:spacing に足すので、その後に実行する
+node "$script_dir/table.mts" "$tmp_word_dir"
 
 (cd "$tmp_dir" && zip -q "../$(basename "$input_path")" word/*.xml)
