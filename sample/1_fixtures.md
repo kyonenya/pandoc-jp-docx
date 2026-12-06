@@ -139,12 +139,12 @@ $$\neg\neg p \leftrightarrow p$$
 
 [^math-note]: 含意を書き換えると、
 
-    $$\begin{aligned}
-    p \to q &\leftrightarrow_{\mathrm{df}} \neg p \lor q \\
-            &\leftrightarrow_{\phantom{\mathrm{df}}} \neg p \lor \neg\neg q &&\quad\text{（二重否定）} \\
-            &\leftrightarrow_{\phantom{\mathrm{df}}} \neg(p \land \neg q) &&\quad\text{（ド・モルガンの法則）} \\
-            &\leftrightarrow_{\phantom{\mathrm{df}}} \neg q \to \neg p &&\quad\text{（対偶）}
-    \end{aligned}$$
+    > $$\begin{aligned}
+    > p \to q &\leftrightarrow_{\mathrm{df}} \neg p \lor q \\
+    >         &\leftrightarrow_{\phantom{\mathrm{df}}} \neg p \lor \neg\neg q &&\quad\text{（二重否定）} \\
+    >         &\leftrightarrow_{\phantom{\mathrm{df}}} \neg(p \land \neg q) &&\quad\text{（ド・モルガンの法則）} \\
+    >         &\leftrightarrow_{\phantom{\mathrm{df}}} \neg q \to \neg p &&\quad\text{（対偶）}
+    > \end{aligned}$$
 
     となります。
 
