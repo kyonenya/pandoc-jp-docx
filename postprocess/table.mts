@@ -8,6 +8,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 /** 余白の大きさ */
 const SPACING = 100; // 1行分
 
+/** 余白を足さない段落。セクション区切りと、reference.docx の見出し1〜9 (styleId 1〜9) */
+const skippedParagraphRegex = /<w:sectPr|<w:pStyle w:val="[1-9]" \/>/;
+
 const paragraphBeforeTableRegex =
   /<w:p>(?:(?!<w:p>).)*?<\/w:p>(?=\s*<w:tbl>)/gs;
 const paragraphAfterTableRegex = /(?<=<\/w:tbl>\s*)<w:p>.*?<\/w:p>/gs;
@@ -55,13 +58,13 @@ function addSpacing(paragraph: string, side: 'before' | 'after'): string {
 function transformTableXML(s: string): string {
   return s
     .replace(paragraphAfterTableRegex, (paragraph) =>
-      // 数式の段落は除く: Word for the web では上余白の分だけ数式が下にずれるため (docs/postprocess-math.md ★4)
-      /<m:oMathPara>|<w:sectPr/.test(paragraph)
+      // 数式の段落も除く: Word for the web では上余白の分だけ数式が下にずれるため (docs/postprocess-math.md ★4)
+      /<m:oMathPara>/.test(paragraph) || skippedParagraphRegex.test(paragraph)
         ? paragraph
         : addSpacing(paragraph, 'before'),
     )
     .replace(paragraphBeforeTableRegex, (paragraph) =>
-      paragraph.includes('<w:sectPr')
+      skippedParagraphRegex.test(paragraph)
         ? paragraph
         : addSpacing(
             paragraph,
