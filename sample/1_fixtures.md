@@ -70,6 +70,16 @@ Ambiguous width の対象文字として §、3′、5″ を含めます。
 > 引用の1行目です。
 > 引用の2行目です。
 
+脚注の中の引用は、脚注の文字の大きさと行送りのまま、本文の引用と同じく2字下げます[^quote-note]。
+
+[^quote-note]: 脚注の中の引用です。
+
+    > 引用の1行目です。
+    >
+    > 引用の2行目です。
+
+    引用の後の段落です。
+
 ## 表
 
 表の罫線は reference.docx の Table スタイルで設定します。
@@ -142,6 +152,17 @@ $$\neg\neg p \leftrightarrow p$$
     p \lor q &\leftrightarrow \neg p \to q \\
              &\leftrightarrow \neg q \to p
     \end{aligned}$$
+
+脚注の中の引用ブロックに置いた数式も、脚注の行送りに揃えます[^math-quote-note]。
+
+[^math-quote-note]: 対偶は次のとおりです。
+
+    > $$\begin{aligned}
+    > p \to q &\leftrightarrow_{\mathrm{df}} \neg p \lor q \\
+    >         &\leftrightarrow_{\phantom{\mathrm{df}}} \neg q \to \neg p
+    > \end{aligned}$$
+    >
+    > 対偶
 
 ## リストと postprocess
 
