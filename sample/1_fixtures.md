@@ -153,17 +153,6 @@ $$\neg\neg p \leftrightarrow p$$
              &\leftrightarrow \neg q \to p
     \end{aligned}$$
 
-脚注の中の引用ブロックに置いた数式も、脚注の行送りに揃えます[^math-quote-note]。
-
-[^math-quote-note]: 対偶は次のとおりです。
-
-    > $$\begin{aligned}
-    > p \to q &\leftrightarrow_{\mathrm{df}} \neg p \lor q \\
-    >         &\leftrightarrow_{\phantom{\mathrm{df}}} \neg q \to \neg p
-    > \end{aligned}$$
-    >
-    > 対偶
-
 ## リストと postprocess
 
 番号付きリストは3階層まで確認します。
